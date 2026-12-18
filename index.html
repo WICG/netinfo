@@ -398,7 +398,7 @@ When the properties of the <a>underlying connection technology</a> change, due t
   1. Let <var>new-effective-type</var> be the <a>effective connection type</a> determined by current <a>downlink</a> and <a>rtt</a> values.
   1. Let <var>new-downlink</var> be the result of:
     1. Rounding <a>downlink</a> value to nearest multiple of 25 kilobits per second.
-    1. If the resulting value is 10% greater or smaller than the value of `connection.downlink`, then set <var>new-dowlink</var> to resulting value. Otherwise, set <var>new-downlink</var> to the value of `connection.downlink`.
+    1. If the resulting value is 10% greater or smaller than the value of `connection.downlink`, then set <var>new-downlink</var> to resulting value. Otherwise, set <var>new-downlink</var> to the value of `connection.downlink`.
   1. Let <var>new-rtt</var> be the result of:
     1. Rounding <a>rtt</a> value to nearest multiple of 25 milliseconds.
     1. If the resulting value is 10% greater or smaller than the value of `connection.rtt`, then set <var>new-rtt</var> to resulting value. Otherwise, set <var>new-rtt</var> to the value of `connection.rtt`.
