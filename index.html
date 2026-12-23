@@ -403,10 +403,10 @@ When the properties of the <a>underlying connection technology</a> change, due t
     1. Rounding <a>rtt</a> value to nearest multiple of 25 milliseconds.
     1. If the resulting value is 10% greater or smaller than the value of `connection.rtt`, then set <var>new-rtt</var> to resulting value. Otherwise, set <var>new-rtt</var> to the value of `connection.rtt`.
   1. If <var>new-type</var> is "none", set <var>max-value</var> to `0`.
-  1. if <var>new-type</var> is "unknown", set <var>max-value</var> to `+Infinity`.
-  1. If <var>new-type</var> is "mixed", set <var>max-value</var> to an applicable value for the interface configuration used to service new network requests - e.g. if multiple interfaces may be used, sum their <a>downlinkMax for an available interface</a> values.
+  1. Otherwise, if <var>new-type</var> is "unknown", set <var>max-value</var> to `+Infinity`.
+  1. Otherwise, if <var>new-type</var> is "mixed", set <var>max-value</var> to an applicable value for the interface configuration used to service new network requests - e.g. if multiple interfaces may be used, sum their <a>downlinkMax for an available interface</a> values.
   1. Otherwise, set <var>max-value</var> to <a>downlinkMax for an available interface</a>.
-  1. If <var>max-value</var> is not equal to the value of `connection.downlinkMax`, or if <var>new-type</var> is not equal to the value of `connection.type`, or if <var>new-downlink</var> is not equal to the value of `connection.downlink`, or if <var>new-rtt</var> is not equal to the value of `connection.rtt`:
+  1. If <var>max-value</var> is not equal to the value of `connection.downlinkMax`, or if <var>new-type</var> is not equal to the value of `connection.type`, or if <var>new-effective-type</var> is not equal to the value of `connection.effectiveType`, or if <var>new-downlink</var> is not equal to the value of `connection.downlink`, or if <var>new-rtt</var> is not equal to the value of `connection.rtt`:
     1. Using the <a data-cite="!HTML#networking-task-source">networking task source</a>, <a data-cite="!HTML#queue-a-task">queue a task</a> to perform the following:
       1. Set `connection.downlinkMax` to <var>max-value</var>.
       1. Set `connection.type` to <var>new-type</var>.
